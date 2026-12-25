@@ -4,7 +4,7 @@ FROM node:24-alpine AS builder
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN --mount=type=cache,target=/root/.npm npm ci
+RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts
 
 COPY . ./
 RUN npm run build
@@ -22,9 +22,9 @@ ENV NODE_ENV=production
 RUN TMPDIR=$(mktemp -d)
 ENV TMPDIR=$TMPDIR
 
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --ignore-scripts
 
-RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev
+RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --ignore-scripts
 
 EXPOSE 3000
 ENTRYPOINT ["node", "build/index.js"]
